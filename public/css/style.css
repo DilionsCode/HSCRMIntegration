@@ -1,0 +1,5 @@
+body { background-color: #f5f6f8; }
+.project-form { max-width: 44rem; }
+.table th, .table td { padding: 1rem; overflow-wrap: anywhere; }
+.table { min-width: 42rem; }
+.project-description { white-space: pre-wrap; min-width: 15rem; max-width: 32rem; }
