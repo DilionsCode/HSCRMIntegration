@@ -5,6 +5,7 @@ block content
         div
             h1.h2 Client Projects
             p.text-secondary.mb-0 View and manage client projects stored in HubSpot.
+        a.btn.btn-primary(href='/update-cobj') Add Project
     if error
         .alert.alert-danger(role='alert')= error
     else
@@ -33,3 +34,4 @@ block content
             .bg-white.border.rounded.p-4.text-center
                 h2.h5 No projects yet
                 p.text-secondary.mb-3 Create your first client project to get started.
+                a.btn.btn-primary(href='/update-cobj') Add Project

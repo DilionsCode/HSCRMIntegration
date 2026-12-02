@@ -66,6 +66,26 @@ function createApp(env = process.env) {
         }
     });
 
+    app.get('/update-cobj', (req, res) => {
+        res.render('updates', { title: 'Create Project', values: { project_status: 'planned' }, errors: {}, error: null });
+    });
+
+    app.post('/update-cobj', async (req, res) => {
+        const values = {};
+        const errors = {};
+        for (const property of propertyNames) {
+            values[property] = typeof req.body?.[property] === 'string' ? req.body[property].trim() : '';
+        }
+        const form = { title: 'Create Project', values, errors, error: null };
+        try {
+            await hubspot.post(objectPath, { properties: values });
+            res.redirect(303, '/');
+        } catch (error) {
+            const failure = apiFailure(error, true);
+            res.status(failure.code).render('updates', { ...form, error: failure.message });
+        }
+    });
+
     app.use((req, res) => res.status(404).render('homepage', {
         title: 'Page not found', projects: [], error: 'This page does not exist. Use Client Projects in the navigation.'
     }));

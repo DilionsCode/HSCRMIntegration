@@ -1,0 +1,33 @@
+extends layout
+
+block content
+    .project-form.mx-auto
+        h1.h2.mb-2 Create Project
+        p.text-secondary.mb-4 Add a client project to HubSpot. Fields marked * are required.
+        if error
+            .alert.alert-danger(role='alert')= error
+        if Object.keys(errors).length
+            .alert.alert-danger(role='alert') Review the highlighted fields below.
+        form.bg-white.border.rounded.p-3.p-md-4(method='post' action='/update-cobj')
+            each field in [{name: 'name', label: 'Project Name'}, {name: 'project_type', label: 'Project Type'}]
+                .mb-3
+                    label.form-label(for=field.name) #{field.label} *
+                    input.form-control(id=field.name name=field.name type='text' required maxlength='200' value=values[field.name] class=errors[field.name] ? 'is-invalid' : '' aria-invalid=errors[field.name] ? 'true' : 'false' aria-describedby=errors[field.name] ? field.name + '-error' : undefined)
+                    if errors[field.name]
+                        .invalid-feedback(id=field.name + '-error')= errors[field.name]
+            .mb-3
+                label.form-label(for='project_status') Status *
+                select#project_status.form-select(name='project_status' required class=errors.project_status ? 'is-invalid' : '' aria-invalid=errors.project_status ? 'true' : 'false' aria-describedby=errors.project_status ? 'status-error' : undefined)
+                    if !statuses.some(status => status.value === values.project_status)
+                        option(value='' selected disabled) Choose a status
+                    each status in statuses
+                        option(value=status.value selected=values.project_status === status.value)= status.label
+                if errors.project_status
+                    #status-error.invalid-feedback= errors.project_status
+            .mb-4
+                label.form-label(for='project_description') Description
+                textarea#project_description.form-control(name='project_description' rows='5' maxlength='5000' class=errors.project_description ? 'is-invalid' : '' aria-invalid=errors.project_description ? 'true' : 'false' aria-describedby='description-help')= values.project_description
+                #description-help.form-text= errors.project_description || 'Optional. Up to 5,000 characters.'
+            .d-flex.flex-wrap.align-items-center.gap-3
+                button.btn.btn-primary(type='submit') Create Project
+                a(href='/') Return to Projects
