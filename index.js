@@ -76,7 +76,12 @@ function createApp(env = process.env) {
         for (const property of propertyNames) {
             values[property] = typeof req.body?.[property] === 'string' ? req.body[property].trim() : '';
         }
+        if (!values.name || values.name.length > 200) errors.name = 'Enter a project name of 1–200 characters.';
+        if (!values.project_type || values.project_type.length > 200) errors.project_type = 'Enter a project type of 1–200 characters.';
+        if (!statuses.some(status => status.value === values.project_status)) errors.project_status = 'Choose a valid project status.';
+        if (values.project_description.length > 5000) errors.project_description = 'Keep the description to 5,000 characters or fewer.';
         const form = { title: 'Create Project', values, errors, error: null };
+        if (Object.keys(errors).length) return res.status(422).render('updates', form);
         try {
             await hubspot.post(objectPath, { properties: values });
             res.redirect(303, '/');
