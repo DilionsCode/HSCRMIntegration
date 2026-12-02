@@ -19,13 +19,21 @@ function createApp(env = process.env) {
     const hubspot = axios.create({
         baseURL: 'https://api.hubapi.com',
         headers: { Authorization: `Bearer ${token}` },
-        timeout: 15000
+        timeout: 15000,
+        maxRedirects: 0
     });
     const objectPath = `/crm/v3/objects/${encodeURIComponent(objectType)}`;
 
+    app.disable('x-powered-by');
     app.set('view engine', 'pug');
     app.set('views', path.join(__dirname, 'views'));
     app.locals.statuses = statuses;
+    app.use((req, res, next) => {
+        res.set('Cache-Control', 'no-store');
+        res.set('X-Content-Type-Options', 'nosniff');
+        res.set('Content-Security-Policy', "default-src 'self'; style-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+        next();
+    });
     app.use('/vendor/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap/dist/css')));
     app.use(express.static(path.join(__dirname, 'public')));
     app.use(express.urlencoded({ extended: false, limit: '32kb' }));
@@ -82,6 +90,11 @@ function createApp(env = process.env) {
     });
 
     app.post('/update-cobj', async (req, res) => {
+        // Reject cross-site browser submissions without adding session storage.
+        if (req.get('sec-fetch-site') === 'cross-site' ||
+            (req.get('origin') && req.get('origin') !== `${req.protocol}://${req.get('host')}`)) {
+            return res.status(403).send('Cross-site form submissions are not allowed.');
+        }
         const values = {};
         const errors = {};
         for (const property of propertyNames) {
