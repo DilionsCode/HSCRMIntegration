@@ -1,0 +1,17 @@
+{
+  "name": "hubspot-crm-integration",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manage client projects in a HubSpot custom CRM object.",
+  "main": "index.js",
+  "scripts": { "start": "node index.js", "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "bootstrap": "^5.3.8",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "pug": "^3.0.3"
+  }
+}
