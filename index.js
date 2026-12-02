@@ -52,13 +52,24 @@ function createApp(env = process.env) {
 
     app.get('/', async (req, res) => {
         try {
-            const { data } = await hubspot.get(objectPath, {
-                params: { limit: 100, properties: propertyNames.join(','), archived: false }
-            });
-            if (!Array.isArray(data?.results) || data.results.some(record => !record || !record.properties)) {
-                throw new Error('Invalid object response');
-            }
-            const projects = data.results;
+            const projects = [];
+            const cursors = new Set();
+            let after;
+            do {
+                const { data } = await hubspot.get(objectPath, {
+                    params: { limit: 100, properties: propertyNames.join(','), archived: false, after }
+                });
+                if (!Array.isArray(data?.results) || data.results.some(record => !record || !record.properties)) {
+                    throw new Error('Invalid object response');
+                }
+                projects.push(...data.results);
+                after = data.paging?.next?.after;
+                if (after !== undefined && after !== null) {
+                    after = String(after);
+                    if (cursors.has(after)) throw new Error('Repeated pagination cursor');
+                    cursors.add(after);
+                }
+            } while (after !== undefined && after !== null);
             res.render('homepage', { title: 'Client Projects', projects, error: null });
         } catch (error) {
             const failure = apiFailure(error);
