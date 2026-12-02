@@ -1,0 +1,17 @@
+doctype html
+html(lang='en')
+    head
+        meta(charset='utf-8')
+        meta(name='viewport' content='width=device-width, initial-scale=1')
+        title #{title} | HubSpot CRM Integration
+        link(rel='stylesheet' href='/vendor/bootstrap/bootstrap.min.css')
+        link(rel='stylesheet' href='/css/style.css')
+    body.d-flex.flex-column.min-vh-100
+        a.visually-hidden-focusable(href='#main') Skip to content
+        nav.navbar.navbar-dark.bg-dark(aria-label='Main navigation')
+            .container
+                a.navbar-brand.text-wrap(href='/') HubSpot CRM Integration
+        main#main.container.py-4.py-md-5.flex-grow-1
+            block content
+        footer.container.py-3.text-secondary.border-top
+            small Client Project Manager

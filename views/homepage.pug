@@ -1,0 +1,35 @@
+extends layout
+
+block content
+    .d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+        div
+            h1.h2 Client Projects
+            p.text-secondary.mb-0 View and manage client projects stored in HubSpot.
+    if error
+        .alert.alert-danger(role='alert')= error
+    else
+        p.text-secondary #{projects.length} #{projects.length === 1 ? 'project' : 'projects'}
+        if projects.length
+            .table-responsive.bg-white.border.rounded
+                table.table.table-hover.align-middle.mb-0
+                    caption.visually-hidden Client projects retrieved from HubSpot
+                    thead.table-light
+                        tr
+                            th(scope='col') Project name
+                            th(scope='col') Project type
+                            th(scope='col') Status
+                            th(scope='col') Description
+                    tbody
+                        each project in projects
+                            - const properties = project.properties
+                            - const status = statuses.find(item => item.value === properties.project_status)
+                            tr
+                                th.fw-medium(scope='row')= properties.name || '—'
+                                td= properties.project_type || '—'
+                                td
+                                    span.badge(class=status ? 'text-bg-' + status.color : 'text-bg-secondary')= status ? status.label : (properties.project_status || 'Not set')
+                                td.project-description= properties.project_description || '—'
+        else
+            .bg-white.border.rounded.p-4.text-center
+                h2.h5 No projects yet
+                p.text-secondary.mb-3 Create your first client project to get started.
