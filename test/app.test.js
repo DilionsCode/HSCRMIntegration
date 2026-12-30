@@ -5,7 +5,7 @@ const { createApp } = require('../index');
 
 const secret = 'test-only-secret-must-not-render';
 const config = { HUBSPOT_ACCESS_TOKEN: secret, HUBSPOT_OBJECT_TYPE: '2-123456' };
-const valid = { name: '  Client portal  ', project_type: ' Website ', project_status: 'planned', project_description: ' Description ' };
+const valid = { project_name: '  Client portal  ', project_type: ' Website ', project_status: 'planned', project_description: ' Description ' };
 
 async function withApp(t, adapter, run, env = config) {
     const original = axios.defaults.adapter;
@@ -41,11 +41,11 @@ test('all properties and pages render; HubSpot content is escaped', async t => {
     let calls = 0;
     await withApp(t, async request => {
         assert.equal(request.headers.Authorization, `Bearer ${secret}`);
-        assert.equal(request.params.properties, 'name,project_type,project_status,project_description');
+        assert.equal(request.params.properties, 'project_name,project_type,project_status,project_description');
         calls++;
-        if (calls === 1) return reply({ results: [{ properties: { name: '<script>bad()</script>', project_type: 'Website', project_status: 'in_progress', project_description: 'First description' } }], paging: { next: { after: '100' } } });
+        if (calls === 1) return reply({ results: [{ properties: { project_name: '<script>bad()</script>', project_type: 'Website', project_status: 'in_progress', project_description: 'First description' } }], paging: { next: { after: '100' } } });
         assert.equal(request.params.after, '100');
-        return reply({ results: [{ properties: { name: 'Second project', project_status: 'completed' } }] });
+        return reply({ results: [{ properties: { project_name: 'Second project', project_status: 'completed' } }] });
     }, async request => {
         const { response, html } = await request();
         assert.equal(response.status, 200);
@@ -67,7 +67,7 @@ test('empty list and default creation form render', async t => {
 
 test('invalid fields and status fail before calling HubSpot', async t => {
     await withApp(t, () => { throw new Error('Must not call API'); }, async request => {
-        for (const fields of [{ ...valid, name: ' ' }, { ...valid, project_type: '' }, { ...valid, project_status: 'invalid' }, { ...valid, project_description: 'x'.repeat(5001) }]) {
+        for (const fields of [{ ...valid, project_name: ' ' }, { ...valid, project_type: '' }, { ...valid, project_status: 'invalid' }, { ...valid, project_description: 'x'.repeat(5001) }]) {
             const { response, html } = await request('/update-cobj', fields);
             assert.equal(response.status, 422);
             assert.match(html, /Review the highlighted fields/);
@@ -80,7 +80,7 @@ test('creation sends trimmed properties and redirects', async t => {
     await withApp(t, async request => {
         assert.equal(request.method, 'post');
         assert.equal(request.url, '/crm/v3/objects/2-123456');
-        assert.deepEqual(JSON.parse(request.data), { properties: { name: 'Client portal', project_type: 'Website', project_status: 'planned', project_description: 'Description' } });
+        assert.deepEqual(JSON.parse(request.data), { properties: { project_name: 'Client portal', project_type: 'Website', project_status: 'planned', project_description: 'Description' } });
         return reply({ id: '1' });
     }, async request => {
         const { response } = await request('/update-cobj', valid);

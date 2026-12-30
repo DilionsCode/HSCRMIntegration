@@ -9,7 +9,7 @@ const statuses = [
     { value: 'on_hold', label: 'On Hold', color: 'warning' },
     { value: 'completed', label: 'Completed', color: 'success' }
 ];
-const propertyNames = ['name', 'project_type', 'project_status', 'project_description'];
+const propertyNames = ['project_name', 'project_type', 'project_status', 'project_description'];
 
 function createApp(env = process.env) {
     const app = express();
@@ -100,7 +100,7 @@ function createApp(env = process.env) {
         for (const property of propertyNames) {
             values[property] = typeof req.body?.[property] === 'string' ? req.body[property].trim() : '';
         }
-        if (!values.name || values.name.length > 200) errors.name = 'Enter a project name of 1–200 characters.';
+        if (!values.project_name || values.project_name.length > 200) errors.project_name = 'Enter a project name of 1–200 characters.';
         if (!values.project_type || values.project_type.length > 200) errors.project_type = 'Enter a project type of 1–200 characters.';
         if (!statuses.some(status => status.value === values.project_status)) errors.project_status = 'Choose a valid project status.';
         if (values.project_description.length > 5000) errors.project_description = 'Keep the description to 5,000 characters or fewer.';

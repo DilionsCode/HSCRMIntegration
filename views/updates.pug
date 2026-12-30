@@ -9,12 +9,12 @@ block content
         if Object.keys(errors).length
             .alert.alert-danger(role='alert') Review the highlighted fields below.
         form.bg-white.border.rounded.p-3.p-md-4(method='post' action='/update-cobj')
-            each field in [{name: 'name', label: 'Project Name'}, {name: 'project_type', label: 'Project Type'}]
+            each field in [{project_name: 'project_name', label: 'Project Name'}, {project_name: 'project_type', label: 'Project Type'}]
                 .mb-3
-                    label.form-label(for=field.name) #{field.label} *
-                    input.form-control(id=field.name name=field.name type='text' required maxlength='200' value=values[field.name] class=errors[field.name] ? 'is-invalid' : '' aria-invalid=errors[field.name] ? 'true' : 'false' aria-describedby=errors[field.name] ? field.name + '-error' : undefined)
-                    if errors[field.name]
-                        .invalid-feedback(id=field.name + '-error')= errors[field.name]
+                    label.form-label(for=field.project_name) #{field.label} *
+                    input.form-control(id=field.project_name name=field.project_name type='text' required maxlength='200' value=values[field.project_name] class=errors[field.project_name] ? 'is-invalid' : '' aria-invalid=errors[field.project_name] ? 'true' : 'false' aria-describedby=errors[field.project_name] ? field.project_name + '-error' : undefined)
+                    if errors[field.project_name]
+                        .invalid-feedback(id=field.project_name + '-error')= errors[field.project_name]
             .mb-3
                 label.form-label(for='project_status') Status *
                 select#project_status.form-select(name='project_status' required class=errors.project_status ? 'is-invalid' : '' aria-invalid=errors.project_status ? 'true' : 'false' aria-describedby=errors.project_status ? 'status-error' : undefined)

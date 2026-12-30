@@ -25,7 +25,7 @@ block content
                             - const properties = project.properties
                             - const status = statuses.find(item => item.value === properties.project_status)
                             tr
-                                th.fw-medium(scope='row')= properties.name || '—'
+                                th.fw-medium(scope='row')= properties.project_name || '—'
                                 td= properties.project_type || '—'
                                 td
                                     span.badge(class=status ? 'text-bg-' + status.color : 'text-bg-secondary')= status ? status.label : (properties.project_status || 'Not set')
