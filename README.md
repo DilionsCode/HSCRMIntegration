@@ -95,7 +95,7 @@ Custom object list view (replace **both** identifiers with your test account val
 [Open custom object list](https://app.hubspot.com/contacts/<account-id>/objects/<custom-object-id>/views/all/list)
 
 ```text
-https://app.hubspot.com/contacts/<account-id>/objects/<custom-object-id>/views/all/list
+https://app-na2.hubspot.com/contacts/248579391/objects/2-274414147/views/all/list
 ```
 
 Supply your test account ID and custom object ID in the list-view URL. Contact associations are enabled by the schema; managing them in the app is outside this app's three-route scope.
